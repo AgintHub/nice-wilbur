@@ -1,0 +1,94 @@
+dag_type: plain_text
+description: Create a world map using a color gradient to represent the population
+  density of each country (2023 estimated values), add a color legend, and highlight
+  the five countries with the highest population density.
+name: world_map_population_density
+nodes:
+  add_color_legend:
+    agent: false
+    description: Add a color legend to the rendered world map, explaining the color
+      gradient used to represent population density.
+    name: add_color_legend
+    nodes_depended_on:
+    - render_world_map_with_gradient
+    nodes_dependent_on: []
+    prompt: Add a color legend to the rendered world map, explaining the color gradient
+      used to represent population density. Use a suitable visualization library or
+      framework.
+  create_color_gradient:
+    agent: false
+    description: Create a color gradient that represents the population density range
+      of each country, using a suitable color mapping technique, such as quantiles
+      or a defined color palette.
+    name: create_color_gradient
+    nodes_depended_on:
+    - merge_population_with_world_map_data
+    nodes_dependent_on: []
+    prompt: Create a color gradient that represents the population density range of
+      each country. Use a suitable color mapping technique, such as quantiles or a
+      defined color palette.
+  highlight_top_population_density_countries:
+    agent: false
+    description: Highlight the five countries with the highest population density
+      on the rendered world map, using a suitable method, such as highlighting or
+      tooltips.
+    name: highlight_top_population_density_countries
+    nodes_depended_on:
+    - merge_population_with_world_map_data
+    nodes_dependent_on: []
+    prompt: Highlight the five countries with the highest population density on the
+      rendered world map. Use a suitable method, such as highlighting or tooltips.
+  load_world_map_data:
+    agent: false
+    description: Load a world map dataset or create a new one from existing geospatial
+      data, including country boundaries and geographical information.
+    name: load_world_map_data
+    nodes_depended_on: []
+    nodes_dependent_on: []
+    prompt: Load a pre-existing world map dataset or create a new one using a geospatial
+      data source, such as Natural Earth. Include country boundaries and geographical
+      information.
+  merge_population_with_world_map_data:
+    agent: false
+    description: Merge the processed population data with the loaded world map data
+      to create a new dataset that combines population density information with geographical
+      data.
+    name: merge_population_with_world_map_data
+    nodes_depended_on:
+    - process_population_data
+    - load_world_map_data
+    nodes_dependent_on: []
+    prompt: Join the processed population data with the loaded world map data to create
+      a new dataset that combines population density information with geographical
+      data.
+  obtain_population_data:
+    agent: false
+    description: Obtain 2023 estimated population data for each country from a reliable
+      source, such as the United Nations.
+    name: obtain_population_data
+    nodes_depended_on: []
+    nodes_dependent_on: []
+    prompt: Download the 2023 estimated population data for each country from the
+      United Nations or another reliable source.
+  process_population_data:
+    agent: false
+    description: Process the obtained population data to prepare it for use in creating
+      the world map, including data cleaning and formatting.
+    name: process_population_data
+    nodes_depended_on:
+    - obtain_population_data
+    nodes_dependent_on: []
+    prompt: Clean and format the obtained population data to prepare it for use in
+      creating the world map. Handle any missing or invalid data.
+  render_world_map_with_gradient:
+    agent: false
+    description: Render the world map with the created color gradient, highlighting
+      the five countries with the highest population density.
+    name: render_world_map_with_gradient
+    nodes_depended_on:
+    - create_color_gradient
+    - merge_population_with_world_map_data
+    nodes_dependent_on: []
+    prompt: Render the world map with the created color gradient, highlighting the
+      five countries with the highest population density. Use a suitable visualization
+      library or framework.
